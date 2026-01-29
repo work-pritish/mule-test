@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway" xmlns:http="http://www.mulesoft.org/schema/mule/http"
-	xmlns="http://www.mulesoft.org/schema/mule/core"
-	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+<mule xmlns:s3="http://www.mulesoft.org/schema/mule/s3" xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd">
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd
+http://www.mulesoft.org/schema/mule/s3 http://www.mulesoft.org/schema/mule/s3/current/mule-s3.xsd">
 	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="199e41ca-986b-43cd-af04-a76f60946533" >
 		<http:listener-connection host="0.0.0.0" port="8081" />
 	</http:listener-config>
 	<api-gateway:autodiscovery apiId="20622572" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="968e2357-6045-4278-ae2d-fffcaa0a48ca" flowRef="mule-testFlow" />
 	<flow name="mule-testFlow" doc:id="dac25d6c-9aaa-4d97-addd-a633336446f9" >
 		<http:listener doc:name="Listener" doc:id="198b9f28-2414-4f19-b8f5-0a9f1d5648c8" config-ref="HTTP_Listener_config" path="/test"/>
-		<set-payload value="Success" doc:name="Set Payload" doc:id="796e59d6-f399-4855-a233-c136d95d95e6" />
+		<set-payload value="Success" doc:name="Set Payload" doc:id="1f6557e7-7a75-46ca-a345-e255e9c51372" />
 		<logger level="INFO" doc:name="Logger" doc:id="afac6e06-a8bc-4af7-83b4-ba47f801fb35" />
 	</flow>
 </mule>
